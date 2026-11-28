@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remote View</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="wrap">
+  <header><div class="mark">RV</div><div><h1>Remote View</h1><p>Consent-based screen and camera sharing</p></div></header>
+  <section class="card" id="viewerPanel">
+    <h2>Laptop viewer</h2>
+    <p>Create a private session, then send the link to the phone.</p>
+    <button id="createBtn">Create session</button>
+    <div id="sessionInfo" class="hidden">
+      <label>Phone link</label>
+      <div class="copyrow"><input id="phoneLink" readonly><button class="secondary" id="copyBtn">Copy link</button></div>
+      <p class="muted">Keep this page open. The phone must open the link and explicitly start sharing.</p>
+      <div class="status" id="viewerStatus">Waiting for phone to join…</div>
+      <div class="actions">
+        <button class="secondary" id="showBtn" disabled>View shared screen / camera</button>
+        <button class="danger" id="stopViewerBtn" disabled>End viewing</button>
+      </div>
+      <video id="remoteVideo" autoplay playsinline controls></video>
+      <p class="muted">This page only displays a stream after the phone user starts sharing. No recording or remote control is provided.</p>
+    </div>
+  </section>
+
+  <section class="card hidden" id="phonePanel">
+    <h2>Permission required</h2>
+    <p>Choose the requested permission. Android/browser will show its own confirmation before sharing begins.</p>
+    <div class="actions">
+      <button id="shareScreenBtn">Allow Screen</button>
+      <button class="secondary" id="shareCameraBtn">Allow Camera</button>
+    </div>
+    <div class="status" id="phoneStatus">Waiting for a viewing request from the laptop…</div>
+    <p class="muted">Android's system sharing/camera indicators remain visible while sharing is active. The phone owner can stop it using Android's system controls.</p>
+  </section>
+  <footer>Use only with the phone owner's knowledge and permission.</footer>
+</main>
+<script src="/app.js"></script>
+</body></html>
