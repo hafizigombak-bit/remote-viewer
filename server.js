@@ -37,7 +37,7 @@ wss.on("connection", (ws) => {
       return;
     }
     if (!ws.room) return;
-    if (!["offer", "answer", "ice", "status", "hangup"].includes(msg.type)) return;
+    if (!["offer", "answer", "ice", "status", "hangup", "request"].includes(msg.type)) return;
     for (const peer of roomSet(ws.room)) {
       if (peer !== ws) send(peer, { ...msg, from: ws.role });
     }
